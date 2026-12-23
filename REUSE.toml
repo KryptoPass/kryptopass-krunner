@@ -1,0 +1,7 @@
+version = 1
+
+[[annotations]]
+path = ["*.md", "*.toml", "CMakeLists.txt", "Cargo.lock", "justfile", ".editorconfig", ".gitattributes", ".gitignore", "packaging/**", "src/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 KryptoPass contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"

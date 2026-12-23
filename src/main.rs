@@ -8,8 +8,10 @@
 //! Any process of the session can call a D-Bus service, so every call is
 //! checked against the configurable allowed-program list (KRunner itself and
 //! plasmashell by default). Anything else gets no matches and cannot trigger
-//! a copy. Preferences live in [`kp_krunner::settings`] and are reloaded for
+//! a copy. Preferences live in [`kryptopass_krunner_settings`] and are reloaded for
 //! every request so changes in the desktop settings apply without a restart.
+
+mod icons;
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -17,9 +19,9 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
-use kp_krunner::icons::{CachedIcon, IconCache};
-use kp_krunner::settings::{self, KRunnerSettings};
+use icons::{CachedIcon, IconCache};
 use kryptopass_bus::{BUS_NAME, Icon, Item, OBJECT_PATH, SearchOptions};
+use kryptopass_krunner_settings::{self as settings, KRunnerSettings};
 use kryptopass_process::{Procfs, identify, is_still, runs_one_of};
 use zbus::blocking::{Connection, Proxy};
 use zbus::message::Header;
@@ -672,7 +674,7 @@ fn main() -> anyhow::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use kp_krunner::settings::Field;
+    use kryptopass_krunner_settings::Field;
 
     fn fields(names: &[&str]) -> Vec<String> {
         names.iter().map(|name| (*name).to_owned()).collect()
