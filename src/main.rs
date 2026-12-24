@@ -22,7 +22,7 @@ use std::time::{Duration, Instant};
 use icons::{CachedIcon, IconCache};
 use kryptopass_bus::{BUS_NAME, Icon, Item, OBJECT_PATH, SearchOptions};
 use kryptopass_krunner_settings::{self as settings, KRunnerSettings};
-use kryptopass_process::{Procfs, identify, is_still, runs_one_of};
+use kryptopass_process::{Procfs, identify, is_still, runs_one_of, runs_what_it_shows};
 use zbus::blocking::{Connection, Proxy};
 use zbus::message::Header;
 use zbus::names::BusName;
@@ -133,6 +133,7 @@ impl Runner {
             .collect();
         let allowed = !callers.is_empty()
             && runs_one_of(&source, &identity, &callers)
+            && runs_what_it_shows(&source, &identity)
             && is_still(&source, &identity)
             && pid_of() == Some(pid);
         if !allowed {
