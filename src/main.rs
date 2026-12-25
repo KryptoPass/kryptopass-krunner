@@ -664,6 +664,9 @@ fn main() -> anyhow::Result<()> {
         unlock_requests: Arc::default(),
     };
     let _connection = zbus::blocking::connection::Builder::session()?
+        // zbus lets any program take the name by default, and with it the searches.
+        .allow_name_replacements(false)
+        .replace_existing_names(false)
         .name("org.kryptopass.krunner")?
         .serve_at("/runner", runner)?
         .build()?;
